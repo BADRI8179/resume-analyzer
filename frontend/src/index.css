@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-paper text-ink-800 font-sans antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #6236E0;
+  outline-offset: 2px;
+}
+
+/* Gradient text - used sparingly, for the one emphasized phrase per page. */
+.text-gradient {
+  background: linear-gradient(135deg, #7C5CFA 0%, #EC4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft modern card - the default surface treatment for this template. */
+@layer components {
+.soft-card {
+  background: #ffffff;
+  border: 1px solid #EFEEF9;
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgba(15, 13, 30, 0.04), 0 8px 24px rgba(15, 13, 30, 0.06);
+}
+}
+
+/* Floating pill navbar container */
+.nav-float {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid #EFEEF9;
+  box-shadow: 0 4px 20px rgba(15, 13, 30, 0.06);
+}
+
+/* Bento grid cells - subtle hover lift, used only in the features section. */
+.bento-cell {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.bento-cell:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(15, 13, 30, 0.06), 0 16px 32px rgba(15, 13, 30, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bento-cell {
+    transition: none;
+  }
+  .bento-cell:hover {
+    transform: none;
+  }
+}
