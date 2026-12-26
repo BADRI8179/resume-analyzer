@@ -22,7 +22,6 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [history, setHistory] = useState([]);
-  const [roleOptions, setRoleOptions] = useState([]);
   const resultsRef = useRef(null);
 
   // On phones the results sit below the form, so bring them into view.
@@ -34,7 +33,6 @@ export default function Dashboard() {
 
   useEffect(() => {
     api.get('/analyses').then(({ data }) => setHistory(data)).catch(() => {});
-    api.get('/roles').then(({ data }) => setRoleOptions(data)).catch(() => {});
   }, []);
 
   const switchMode = (next) => {
@@ -102,11 +100,8 @@ export default function Dashboard() {
               id="target-role" type="text" value={form.targetRole}
               onChange={(e) => setForm({ ...form, targetRole: e.target.value })}
               placeholder="e.g. Backend Developer" className={inputCls(errors.targetRole)}
-              list="role-options" autoComplete="off"
+              autoComplete="off"
             />
-            <datalist id="role-options">
-              {roleOptions.map((r) => <option key={r} value={r} />)}
-            </datalist>
             {errors.targetRole && <p className="text-xs text-grade-weak mt-1">{errors.targetRole}</p>}
           </div>
 
